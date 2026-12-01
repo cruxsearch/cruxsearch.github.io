@@ -276,6 +276,20 @@
         </figure>
       </div>
 
+      <div class="finding finding-wide">
+        <div class="finding-text">
+          <h3>GPT-6.1-sol traces the cost–accuracy frontier</h3>
+          <p>All five GPT-6.1-sol reasoning settings lie on the Pareto frontier. Accuracy rises from 49.33% at Low ($0.165 per task) to 61.43% at Extra High ($0.432), and Max adds 0.45 points for a 38% higher cost.</p>
+          <p>Claude-Opus-5.5 at Max reaches the highest accuracy, 0.90 points above GPT-6.1-sol at Max, at about ten times the mean API cost per task. Qwen3.8-Flash (16k) has the lowest cost, reaching 41.70% at $0.075 per task.</p>
+        </div>
+        <figure class="fig">
+          <button class="zoom" type="button" data-zoom="static/img/cost-accuracy.webp" aria-label="Enlarge the API cost and accuracy figure">
+            <img src="static/img/cost-accuracy.webp" width="1999" height="1181" loading="lazy" alt="Scatter plot of accuracy against mean API cost per task on a log scale. GPT-6.1-sol settings from Low (49.3%, $0.165) to Max (61.9%, $0.595) and Claude-Opus-5.5 at Max (62.8%, $6.068) form the upper Pareto frontier; Qwen3.8-Flash at 16k is cheapest (41.7%, $0.075).">
+          </button>
+          <figcaption>API cost and accuracy on CruxSearch. Points show evaluated model configurations and reasoning settings, with mean API cost per task on a logarithmic scale. The dashed line marks the Pareto frontier.</figcaption>
+        </figure>
+      </div>
+
       <div class="finding reverse">
         <div class="finding-text">
           <h3>More reasoning moves effort to sources and pixels</h3>
@@ -287,6 +301,20 @@
             <img src="static/img/cross-model-huangli.webp" width="1538" height="1844" loading="lazy" alt="Stacked bars of always-correct, sometimes-correct, and always-incorrect task shares per family for Qwen3.8-Max and Claude-Opus-5.5, and tool calls per turn for web search, page retrieval, cropping, text-to-image, and image-to-image search at low and high reasoning settings.">
           </button>
           <figcaption>Answer outcomes (a, b) and tool calls per turn (c, d). Outcome sweeps use No thinking/4k/8k/16k for Qwen3.8-Max and Low/Medium/Max for Claude-Opus-5.5; percentages mark tasks never solved.</figcaption>
+        </figure>
+      </div>
+
+      <div class="finding finding-wide">
+        <div class="finding-text">
+          <h3>Visual search stays active through long CruxSearch trajectories</h3>
+          <p>Reverse-image search drops sharply after the first turn on all four benchmarks. Over turns 3 to 9, CruxSearch has the highest text-to-image search share for both models: 22.4% against at most 19.4% elsewhere for GPT-6.1-sol, and 16.3% against 13.3% for Qwen3.8-Max.</p>
+          <p>With at least 20% of trajectories still active, GPT-6.1-sol and Qwen3.8-Max reach turns 29 and 30 on CruxSearch, against at most 13 and 18 on the other benchmarks. On CruxSearch, 90.2% of GPT-6.1-sol trajectories and 83.9% of Qwen3.8-Max trajectories call a visual tool in every third of the trajectory, against at most 60.2% elsewhere.</p>
+        </div>
+        <figure class="fig">
+          <button class="zoom" type="button" data-zoom="static/img/tool-usage-by-turn.webp" aria-label="Enlarge the tool-use composition by turn figure">
+            <img src="static/img/tool-usage-by-turn.webp" width="1990" height="1511" loading="lazy" alt="Heatmaps of the mean per-turn call share of web search, page retrieval, reverse image search, text-to-image search, and image cropping for GPT-6.1-sol and Qwen3.8-Max on MMSearch-Plus, BrowseComp-V3, VisBrowse, and CruxSearch. CruxSearch trajectories run to turns 29 and 30 with text-to-image search active throughout.">
+          </button>
+          <figcaption>Tool-use composition by turn on MMSearch-Plus, BrowseComp-V3, VisBrowse, and CruxSearch. Heatmaps show the mean within-turn call share of each tool, with equal weight per contributing trajectory. Page retrieval denotes webpage fetch and summarization. Gray bars give the number of trajectories reaching each tool-active turn, and dashed lines mark 20% coverage.</figcaption>
         </figure>
       </div>
 

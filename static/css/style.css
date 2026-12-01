@@ -182,6 +182,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .finding .fig { max-width: 540px; justify-self: center; width: 100%; }
 .finding .fig-small { max-width: 420px; }
 .finding-text p { color: var(--ink-2); }
+.finding-wide { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.finding-wide .finding-text { max-width: 880px; }
+.finding-wide .fig { max-width: 1000px; }
 
 /* Citation */
 .cite-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
