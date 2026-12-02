@@ -47,33 +47,11 @@
         Benchmarking <span class="nowrap">Reasoning-Intensive</span> Multimodal Agentic Search
       </h1>
 
-      <p class="authors">
-        <span class="author">Li Huang<sup>1,*</sup></span>
-        <span class="author">Eric Tao<sup>1,*</sup></span>
-        <span class="author">Minhao Sun<sup>2,*</sup></span>
-        <span class="author">Liyan Liu<sup>1</sup></span>
-        <span class="author">Zhijing Wu<sup>2</sup></span>
-        <span class="author">Xiaohan Yu<sup>1</sup></span>
-        <span class="author">Lang Mei<sup>1</sup></span>
-        <span class="author">Chao Feng<sup>1</sup></span>
-        <span class="author">Jinchao Ma<sup>1</sup></span>
-        <span class="author">Sichen Kang<sup>1</sup></span>
-        <span class="author">Siyu Mo<sup>1</sup></span>
-        <span class="author">Ziao Ma<sup>2</sup></span>
-        <span class="author">Ying Wang<sup>1</sup></span>
-        <span class="author">Chong Chen<sup>1,†</sup></span>
-      </p>
-      <p class="affiliations">
-        <span class="affiliation"><sup>1</sup>Huawei</span>
-        <span class="affiliation"><sup>2</sup>Beijing Institute of Technology</span>
-      </p>
-      <p class="author-notes"><span><sup>*</sup>Equal contribution</span> <span><sup>†</sup>Corresponding author</span></p>
-
       <div class="resources">
-        <span class="resource is-soon" aria-disabled="true">
+        <a class="resource" href="https://arxiv.org/abs/2612.02042" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
-          Paper <small>coming soon</small>
-        </span>
+          Paper
+        </a>
         <a class="resource" href="https://github.com/cruxsearch/CruxSearch" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
           Code
@@ -118,7 +96,7 @@
   <section class="section" id="overview">
     <div class="container narrow">
       <h2>Abstract</h2>
-      <p>Multimodal search agents gather evidence from the open web and reason over incomplete observations. While recent benchmarks heavily involve image retrieval and inspection, visual evidence often serves as a superficial component rather than a driver for compositional or cross-modal validation reasoning. As a result, agents can succeed without intensive reasoning, leaving intermediate inference untested. To bridge this gap, we introduce <b>CruxSearch</b>, a benchmark of 223 tasks featuring a <em>Reasoning-in-the-Loop</em> design that demands intensive reasoning throughout the search process. The benchmark spans four task families: <b>C</b>orrection, <b>R</b>eduction, Clue <b>U</b>nification, and <b>X</b>-View Closure. These tasks respectively involve correcting factual image edits through web-based verification, narrowing candidate sets via visual constraints, connecting independent clues through shared entities or events, and aligning complementary views. Experiments across 19 proprietary and open-source models show that current agents remain far from solving reasoning-intensive multimodal search, with even the top-performing Claude-Opus-5.5 achieving only 62.78% accuracy. These results underscore persistent challenges in iterative visual seeking, candidate refinement, and cross-modal verification. Our benchmark and evaluation code will be publicly released.</p>
+      <p>Multimodal search agents gather evidence from the open web and reason over incomplete observations. While recent benchmarks heavily involve image retrieval and inspection, visual evidence often serves as a superficial component rather than a driver for compositional or cross-modal validation reasoning. As a result, agents can succeed without intensive reasoning, leaving intermediate inference untested. To bridge this gap, we introduce <b>CruxSearch</b>, a benchmark of 223 tasks featuring a <em>Reasoning-in-the-Loop</em> design that demands intensive reasoning throughout the search process. The benchmark spans four task families: <b>C</b>orrection, <b>R</b>eduction, Clue <b>U</b>nification, and <b>X</b>-View Closure. These tasks respectively involve correcting factual image edits through web-based verification, narrowing candidate sets via visual constraints, connecting independent clues through shared entities or events, and aligning complementary views. Experiments across 19 proprietary and open-source models show that current agents remain far from solving reasoning-intensive multimodal search, with even the top-performing Claude-Opus-5.5 achieving only 62.78% accuracy. These results underscore persistent challenges in iterative visual seeking, candidate refinement, and cross-modal verification.</p>
     </div>
   </section>
 
