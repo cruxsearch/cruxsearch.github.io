@@ -189,6 +189,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Citation */
 .cite-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .cite-head h2 { margin: 0; }
+.cite-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 .copy { min-height: 36px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font-size: 14px; font-weight: 500; }
 .copy:hover { border-color: var(--accent); color: var(--accent); }
 .bibtex { margin: 0; padding: 18px 20px; overflow-x: auto; border-radius: 10px; background: var(--soft); border: 1px solid var(--line); font: 13.5px/1.6 var(--mono); }
