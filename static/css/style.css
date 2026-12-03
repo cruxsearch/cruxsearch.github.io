@@ -64,6 +64,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .resources { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 24px auto 0; }
 .resource { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 9px 18px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; transition: background 0.15s; }
 .resource:hover { background: var(--accent); }
+.resource-wechat { border: 0; background: #176449; }
+.resource-wechat:hover { background: #10503a; }
+.resource-wechat[hidden] { display: none; }
 .resource svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .resource small { font-size: 12px; font-weight: 500; opacity: 0.85; }
 .resource.is-soon { background: var(--soft); color: var(--muted); border: 1px solid var(--line); cursor: default; }

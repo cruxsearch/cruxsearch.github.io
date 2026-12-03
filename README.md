@@ -11,3 +11,5 @@ The site is static HTML served by GitHub Pages from the `main` branch root.
 - `static/icons/`: model provider marks used in the leaderboard
 
 Preview locally with `python3 -m http.server` and open <http://localhost:8000>.
+
+To renew the WeChat invitation, crop the new code to a PNG with a white margin and keep that file outside the repository. Run `node scripts/update-wechat-qr.mjs /path/to/cropped-qr.png`, then update the visible deadline and its `datetime` in `community/index.html`. The click handler and non-indexable page limit routine crawling. The public client can still be automated.
