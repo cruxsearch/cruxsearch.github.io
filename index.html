@@ -22,6 +22,8 @@
   <link rel="icon" type="image/png" sizes="64x64" href="static/img/favicon.png">
   <link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
   <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/trajectories.css">
+  <link rel="stylesheet" href="static/css/trace-player.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -32,6 +34,7 @@
     <div class="nav-links">
       <a href="#overview">Overview</a>
       <a href="#benchmark">Benchmark</a>
+      <a href="#trajectories">Trajectories</a>
       <a href="#leaderboard">Leaderboard</a>
       <a href="#analysis">Analysis</a>
       <a href="#citation">Citation</a>
@@ -81,6 +84,10 @@
         <a class="resource" href="https://huggingface.co/datasets/sunminhao/CruxSearch" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></svg>
           Dataset
+        </a>
+        <a class="resource" href="#trajectories">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="17" r="2.3"/><circle cx="12" cy="7" r="2.3"/><circle cx="19" cy="13" r="2.3"/><path d="m6.4 15 4.2-6m3.2-.5 3.4 3"/></svg>
+          Trajectories
         </a>
         <a class="resource" href="#leaderboard">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>
@@ -230,6 +237,31 @@
     </div>
   </section>
 
+  <section class="section" id="trajectories" aria-labelledby="trajectory-title">
+    <div class="container">
+      <h2 id="trajectory-title">Search trajectories</h2>
+      <p class="lede">Explore seven CruxSearch tasks. For each one, follow the same model at two reasoning settings, from its first tool call to its final answer.</p>
+      <div class="trace-explorer" id="trace-explorer">
+        <div class="trace-pick" role="group" aria-label="Choose a task" id="trace-cases"></div>
+        <article class="trace-task" id="trace-task" aria-labelledby="trace-case-title" hidden>
+          <div class="trace-images" id="trace-images"></div>
+          <div class="trace-prompt">
+            <div class="trace-meta"><span id="trace-family"></span><span id="trace-id"></span></div>
+            <h3 id="trace-case-title"></h3>
+            <p id="trace-question"></p>
+            <details class="trace-reference" id="trace-reference">
+              <summary>Reference answer</summary>
+              <p id="trace-answer"></p>
+            </details>
+          </div>
+        </article>
+        <h3 class="trace-model" id="trace-model" hidden><img alt="" width="23" height="23"><span></span></h3>
+        <div class="trace-runs" id="trace-runs"><p class="trace-status" role="status">Loading trajectories…</p></div>
+        <noscript><p>Enable JavaScript to explore the recorded runs.</p></noscript>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="leaderboard">
     <div class="container">
       <h2>Leaderboard</h2>
@@ -371,5 +403,7 @@
 </dialog>
 
 <script src="static/js/main.js" defer></script>
+<script src="static/js/trace-player.js" defer></script>
+<script src="static/js/trajectories.js" defer></script>
 </body>
 </html>
