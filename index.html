@@ -22,8 +22,8 @@
   <link rel="icon" type="image/png" sizes="64x64" href="static/img/favicon.png">
   <link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
   <link rel="stylesheet" href="static/css/style.css">
-  <link rel="stylesheet" href="static/css/trajectories.css">
-  <link rel="stylesheet" href="static/css/trace-player.css">
+  <link rel="stylesheet" href="static/css/trajectories.css?v=2">
+  <link rel="stylesheet" href="static/css/trace-player.css?v=2">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -239,21 +239,35 @@
 
   <section class="section" id="trajectories" aria-labelledby="trajectory-title">
     <div class="container">
-      <h2 id="trajectory-title">Search trajectories</h2>
-      <p class="lede">Explore seven CruxSearch tasks. For each one, follow the same model at two reasoning settings, from its first tool call to its final answer.</p>
+      <div class="trace-heading">
+        <div>
+          <h2 id="trajectory-title">Search trajectories</h2>
+          <p class="lede">Compare two reasoning settings on the same task, one tool turn at a time.</p>
+        </div>
+        <div class="trace-switcher" id="trace-switcher" hidden>
+          <button type="button" id="trace-prev" aria-label="Previous case"></button>
+          <label class="trace-choice">
+            <span id="trace-counter">Case</span>
+            <select id="trace-select" aria-label="Choose a case"></select>
+          </label>
+          <button type="button" id="trace-next" aria-label="Next case"></button>
+        </div>
+      </div>
       <div class="trace-explorer" id="trace-explorer">
-        <div class="trace-pick" role="group" aria-label="Choose a task" id="trace-cases"></div>
         <article class="trace-task" id="trace-task" aria-labelledby="trace-case-title" hidden>
-          <div class="trace-images" id="trace-images"></div>
           <div class="trace-prompt">
             <div class="trace-meta"><span id="trace-family"></span><span id="trace-id"></span></div>
             <h3 id="trace-case-title"></h3>
-            <p id="trace-question"></p>
-            <details class="trace-reference" id="trace-reference">
-              <summary>Reference answer</summary>
-              <p id="trace-answer"></p>
+            <details class="trace-details" id="trace-details">
+              <summary>Full question</summary>
+              <p id="trace-question"></p>
+              <details class="trace-reference" id="trace-reference">
+                <summary>Reference answer</summary>
+                <p id="trace-answer"></p>
+              </details>
             </details>
           </div>
+          <div class="trace-images" id="trace-images"></div>
         </article>
         <h3 class="trace-model" id="trace-model" hidden><img alt="" width="23" height="23"><span></span></h3>
         <div class="trace-runs" id="trace-runs"><p class="trace-status" role="status">Loading trajectories…</p></div>
@@ -404,6 +418,6 @@
 
 <script src="static/js/main.js" defer></script>
 <script src="static/js/trace-player.js" defer></script>
-<script src="static/js/trajectories.js" defer></script>
+<script src="static/js/trajectories.js?v=2" defer></script>
 </body>
 </html>

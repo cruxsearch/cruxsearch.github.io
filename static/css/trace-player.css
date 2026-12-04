@@ -2,7 +2,7 @@
 .tr-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 20px;
   align-items: start;
 }
 .tr-card {
@@ -15,6 +15,7 @@
   border: 1px solid #d6dfe9;
   border-radius: 14px;
   background: #fff;
+  box-shadow: 0 3px 14px rgb(31 54 74 / 6%);
   color: var(--ink);
 }
 .tr-card[data-effort="max"] {
@@ -27,11 +28,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 16px 18px 12px;
+  padding: 12px 18px 4px;
   border-top: 3px solid var(--tr-accent);
   background: var(--tr-tint);
 }
-.tr-title { margin: 0; font-size: 1.08rem; font-weight: 680; line-height: 1.3; }
+.tr-title { margin: 0; font-size: 1.2rem; font-weight: 680; line-height: 1.3; }
 .tr-meta { margin-top: 3px; color: #526170; font-size: .83rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
 .tr-card button, .tr-picker { font-family: inherit; }
 .tr-answer-toggle {
@@ -117,56 +118,82 @@
   cursor: pointer;
 }
 .tr-body {
-  min-height: 200px;
-  max-height: 360px;
+  max-height: clamp(25rem, 58vh, 38rem);
   overflow: auto;
-  padding: 16px 18px;
+  padding: 18px clamp(16px, 3.5cqi, 24px) 20px;
   scrollbar-width: thin;
   scrollbar-color: var(--tr-track) transparent;
   overflow-wrap: anywhere;
 }
 .tr-body:focus-visible { outline-offset: -3px; }
 .tr-call + .tr-call, .tr-note { margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--line); }
-.tr-tool { margin: 0 0 8px; color: var(--tr-accent); font-size: 1rem; line-height: 1.35; font-weight: 650; }
+.tr-tool { margin: 0 0 9px; color: var(--ink); font-size: 1.18rem; line-height: 1.3; font-weight: 680; }
 .tr-input {
-  padding: 8px 12px;
-  border-left: 3px solid var(--tr-track);
-  background: #f7f9fb;
+  padding: 9px 13px;
+  border-left: 3px solid var(--tr-accent);
+  background: var(--tr-tint);
   color: #344354;
-  font: .85rem/1.55 var(--mono);
+  font: .92rem/1.55 var(--mono);
   white-space: pre-wrap;
 }
-.tr-response, .tr-result-text { margin: 0; white-space: pre-wrap; font-size: .94rem; line-height: 1.55; }
-.tr-empty, .tr-evidence summary, .tr-note summary { font-size: .86rem; }
+.tr-response, .tr-result-text { margin: 0; white-space: pre-wrap; font-size: 1rem; line-height: 1.55; }
+.tr-empty, .tr-evidence summary, .tr-note summary { font-size: .92rem; }
 .tr-empty { margin: 8px 0 0; color: var(--muted); }
-.tr-evidence, .tr-preview { margin-top: 12px; }
+.tr-evidence { margin-top: 10px; }
+.tr-preview { margin-top: 16px; }
 .tr-card summary { width: fit-content; cursor: pointer; color: var(--tr-accent); font-weight: 600; }
 .tr-card summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 .tr-note > .tr-response { margin-top: 8px; }
 .tr-result-list { margin: 9px 0 0; padding-left: 1.5rem; }
 .tr-result-list li::marker { font: .78rem var(--mono); color: var(--muted); }
 .tr-result-list li + li { padding-top: 9px; margin-top: 9px; border-top: 1px solid var(--line); }
-.tr-result-title { font-size: .93rem; font-weight: 590; line-height: 1.35; }
+.tr-result-title { font-size: 1.05rem; font-weight: 620; line-height: 1.4; }
 .tr-result-title a { color: var(--tr-accent); }
 .tr-result-text { margin-top: 4px; color: var(--ink-2); }
-.tr-preview { display: grid; align-content: start; column-gap: 12px; }
-.tr-preview.tr-has-image { grid-template-columns: minmax(0, 1fr) 68px; }
-.tr-preview > :not(.tr-thumbnail) { grid-column: 1; }
-.tr-result-label { margin-bottom: 3px; color: var(--muted); font-size: .78rem; font-weight: 600; line-height: 1.35; }
+.tr-preview { display: grid; align-content: start; align-items: start; column-gap: 16px; }
+.tr-preview.tr-has-image {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  grid-template-rows: max-content max-content max-content 1fr;
+}
+.tr-preview.tr-has-image > :not(.tr-thumbnail) { grid-column: 2; }
+.tr-result-label { margin-bottom: 4px; color: var(--muted); font-size: .84rem; font-weight: 600; line-height: 1.35; }
 .tr-preview .tr-result-title, .tr-preview .tr-result-text {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
-.tr-preview .tr-result-text { font-size: .875rem; }
-.tr-thumbnail { display: block; max-width: 100%; margin-top: 6px; padding: 0; border: 0; border-radius: 6px; background: #f2f5f6; cursor: zoom-in; }
-.tr-thumbnail img { display: block; max-width: 100%; max-height: 160px; border-radius: inherit; object-fit: contain; }
-.tr-preview .tr-thumbnail { grid-column: 2; grid-row: 1 / span 4; width: 68px; height: 64px; align-self: start; margin: 0; overflow: hidden; }
-.tr-preview .tr-thumbnail img { width: 100%; height: 100%; object-fit: contain; }
-.tr-image-link { display: inline-block; justify-self: start; margin-top: 3px; font-size: .83rem; }
+.tr-preview .tr-result-text { -webkit-line-clamp: 4; }
+.tr-thumbnail {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f4f6f8;
+  cursor: zoom-in;
+}
+.tr-thumbnail img { display: block; width: 100%; max-height: min(48vh, 26rem); object-fit: contain; }
+.tr-preview .tr-thumbnail { grid-column: 1; grid-row: 1 / span 4; aspect-ratio: 4 / 3; margin: 0; }
+.tr-preview .tr-thumbnail img { height: 100%; }
+.tr-image-link { display: inline-block; justify-self: start; margin-top: 4px; font-size: .9rem; }
 .tr-screen-reader { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+@container (min-width: 445px) {
+  .tr-head > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; }
+}
+@container (min-width: 530px) {
+  .tr-navigation { display: flex; align-items: center; gap: 16px; padding-block: 5px 12px; }
+  .tr-seek { flex: 1; min-width: 0; margin: 0; }
+  .tr-controls { gap: 8px; }
+}
+@container (max-width: 400px) {
+  .tr-preview.tr-has-image { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .tr-preview.tr-has-image > :not(.tr-thumbnail) { grid-column: 1; }
+  .tr-preview .tr-thumbnail { grid-row: 2; aspect-ratio: 16 / 9; max-height: 180px; margin: 3px 0 8px; }
+}
 @container (max-width: 336px) {
   .tr-head, .tr-navigation, .tr-body { padding-inline: 12px; }
   .tr-controls button { padding-inline: 6px; }
@@ -174,5 +201,5 @@
 }
 @media (max-width: 760px) {
   .tr-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .tr-body { min-height: 0; max-height: 320px; }
+  .tr-body { max-height: clamp(20rem, 60vh, 30rem); }
 }

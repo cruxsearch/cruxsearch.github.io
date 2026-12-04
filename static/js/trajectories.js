@@ -1,13 +1,13 @@
 (() => {
   const base = "static/trajectories/";
   const titles = {
-    CIJS_idx94: ["Stadium entrance", "The number at the west entrance", "Footballers in light blue celebrating on the pitch", "Footballers in blue and black raising their hands"],
-    MVVS_idx25: ["Album portrait", "From the stage to an album portrait", "A music group performing on a blue-lit stage"],
-    CIJS_idx97: ["Drama poster", "An actor shared by two dramas", "Cover of a Chinese television drama with a montage of cast members", "Two scenes from a period drama"],
-    MBVS_idx30: ["Game artwork", "The sign above the store", "Black Voices in Gaming artwork with illustrated characters"],
-    MVVS_idx28: ["Gallery painting", "A painting behind the installation", "Gallery interior with a dark foreground sculpture blocking part of the display"],
-    MBVS_idx43: ["Music awards", "The sign behind the musicians", "A group receiving a music award onstage"],
-    VFCS_idx58: ["Bookstore edit", "Recovering the original bookstore sign", "A white bookstore interior with arched shelves and a checkout counter"]
+    CIJS_idx94: ["Stadium entrance", "What number marks the stadium’s west entrance?", "Footballers in light blue celebrating on the pitch", "Footballers in blue and black raising their hands"],
+    MVVS_idx25: ["Album portrait", "What color is the performer’s hair in the album photo?", "A music group performing on a blue-lit stage"],
+    CIJS_idx97: ["Drama poster", "Which actor appears in the upper right of the drama poster?", "Cover of a Chinese television drama with a montage of cast members", "Two scenes from a period drama"],
+    MBVS_idx30: ["Game artwork", "What word is on the store sign in the game artwork?", "Black Voices in Gaming artwork with illustrated characters"],
+    MVVS_idx28: ["Gallery painting", "How many fruits are in the partially hidden painting?", "Gallery interior with a dark foreground sculpture blocking part of the display"],
+    MBVS_idx43: ["Music awards", "What does the sign behind the musicians say in its upper left?", "A group receiving a music award onstage"],
+    VFCS_idx58: ["Bookstore edit", "What was changed in the bookstore photograph?", "A white bookstore interior with arched shelves and a checkout counter"]
   };
   const familyColors = {
     Correction: ["#eee8fa", "#60459d"],
@@ -16,14 +16,11 @@
     "X-View Closure": ["#e1f3e9", "#216b49"]
   };
 
-  const gallery = document.getElementById("trace-cases");
   const task = document.getElementById("trace-task");
   const runs = document.getElementById("trace-runs");
-  const mobileLabel = document.createElement("label");
-  mobileLabel.className = "trace-mobile-case";
-  mobileLabel.textContent = "Choose a task";
-  const mobileSelect = document.createElement("select");
-  mobileLabel.append(mobileSelect);
+  const picker = document.getElementById("trace-select");
+  const previous = document.getElementById("trace-prev");
+  const next = document.getElementById("trace-next");
 
   // Keep completed loads for visitors comparing several runs on the same page.
   const files = new Map();
@@ -87,10 +84,12 @@
   async function selectCase(item) {
     active = item;
     const [, heading, ...alt] = titles[item.id];
-    gallery.querySelectorAll("button").forEach(button => {
-      button.setAttribute("aria-pressed", String(button.value === item.id));
-    });
-    mobileSelect.value = item.id;
+    picker.value = item.id;
+    const index = picker.selectedIndex;
+    previous.disabled = index === 0;
+    next.disabled = index === picker.length - 1;
+    document.getElementById("trace-counter").textContent = "Case " + (index + 1) + " of " + picker.length;
+    document.getElementById("trace-details").open = false;
     document.getElementById("trace-images").replaceChildren(...item.images.map((path, index) => inputFigure(path, alt[index], index)));
     document.getElementById("trace-family").textContent = item.family;
     document.getElementById("trace-id").textContent = item.id;
@@ -124,26 +123,14 @@
       message("The example tasks could not be loaded.", start);
       return;
     }
-    gallery.after(mobileLabel);
     cases.forEach(item => {
       const [label] = titles[item.id];
-      const button = document.createElement("button");
-      button.type = "button";
-      button.value = item.id;
-      const image = document.createElement("img");
-      image.alt = "";
-      image.loading = "lazy";
-      image.src = base + "thumbs/" + item.id + ".webp";
-      const name = document.createElement("span");
-      name.textContent = label;
-      button.append(image, name);
-      button.addEventListener("click", () => {
-        if (active !== item) selectCase(item);
-      });
-      gallery.append(button);
-      mobileSelect.add(new Option(label + " · " + item.family, item.id));
+      picker.add(new Option(label, item.id));
     });
-    mobileSelect.addEventListener("change", () => selectCase(cases.find(item => item.id === mobileSelect.value)));
+    picker.addEventListener("change", () => selectCase(cases[picker.selectedIndex]));
+    previous.addEventListener("click", () => selectCase(cases[picker.selectedIndex - 1]));
+    next.addEventListener("click", () => selectCase(cases[picker.selectedIndex + 1]));
+    document.getElementById("trace-switcher").hidden = false;
     selectCase(cases.find(item => item.id === "CIJS_idx94"));
   }
   start();
